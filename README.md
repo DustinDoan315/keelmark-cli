@@ -17,16 +17,17 @@ It runs on your machine. No account, no upload, no telemetry.
 
 > **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and checks purpose strings and Android permissions. Reading builds (.ipa, .aab) and store data is next. This repo is where releases, the changelog and issues live.
 
-## Try it in 30 seconds
+## Get started
 
-You don't need an app, a project or any keys:
+Three steps. No account, no config file, no keys:
 
 ```bash
-curl -fsSL https://keelmark.dev/install.sh | sh      # macOS, Linux
-irm https://keelmark.dev/install.ps1 | iex           # Windows PowerShell
-
-keelmark check --demo
+curl -fsSL https://keelmark.dev/install.sh | sh      # 1. install (Windows: irm https://keelmark.dev/install.ps1 | iex)
+cd your-app                                          # 2. your Expo, React Native, Flutter, Swift or Kotlin app
+keelmark check                                       # 3. check it
 ```
+
+No app at hand? `keelmark check --demo` runs on a built-in sample:
 
 ```
 Demo: a sample app, Glimpsed 1.4, with a planted problem.
