@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in the CLI didn't work.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Output of `keelmark --version`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS and CPU
+      placeholder: macOS 15 arm64, Ubuntu 24.04 x64, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the command and its output. Remove any keys or private paths.
+    validations:
+      required: true

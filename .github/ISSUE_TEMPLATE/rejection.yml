@@ -1,0 +1,34 @@
+name: Share a rejection
+description: App Review or Google Play rejected you? It may become a Keelmark rule.
+labels: ["rejection"]
+body:
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options: [App Store, Google Play]
+    validations:
+      required: true
+  - type: input
+    id: guideline
+    attributes:
+      label: Guideline or policy
+      description: For example 5.1.1, 2.1, ITMS-91053, or "Data safety".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did the rejection say?
+      description: Paste the key sentence. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: changed
+    attributes:
+      label: What had changed since the last approved release?
+      description: A permission string, a price, a screenshot, an SDK, a privacy label...
+  - type: textarea
+    id: fix
+    attributes:
+      label: What fixed it?
