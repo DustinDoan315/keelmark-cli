@@ -70,6 +70,8 @@ A read-only MCP server ships in the same binary. It can read your findings but c
 claude mcp add keelmark -- keelmark mcp     # Claude Code; also works with Cursor and Codex
 ```
 
+**Claude Desktop (macOS):** download [`keelmark.mcpb`](../../releases/latest/download/keelmark.mcpb) and double-click it. Nothing else to install. Keelmark is also listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.DustinDoan315/keelmark`.
+
 ## FAQ
 
 **How is this different from fastlane `precheck`?**

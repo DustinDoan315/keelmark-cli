@@ -2,8 +2,9 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
-## Unreleased
+## 0.3.1
 
+- **Claude Desktop:** a one-click MCP Bundle, `keelmark.mcpb` (macOS, Apple silicon and Intel). Download it from the release and double-click. It's also listed in the official MCP Registry as `io.github.DustinDoan315/keelmark`.
 - Install with Homebrew: `brew install dustindoan315/keelmark/keelmark` (macOS and Linux). The tap updates automatically with each release.
 
 ## 0.3.0
