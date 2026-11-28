@@ -11,6 +11,8 @@
 
 <p align="center"><a href="https://keelmark.dev">keelmark.dev</a></p>
 
+<p align="center"><img src="docs/keelmark-check.gif" width="820" alt="keelmark check on an Expo app: build 82 has a different photo purpose string than the project, plus two Play declaration warnings"></p>
+
 Keelmark is a release check for App Store and Google Play apps. It compares the build you're about to submit with your last approved one (permission strings, prices, screenshots, privacy labels) and checks every promise in your listing against proof from the build.
 
 It runs on your machine. No account, no upload, no telemetry.
