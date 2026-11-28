@@ -3,3 +3,6 @@ contact_links:
   - name: Website
     url: https://keelmark.dev
     about: Pricing, docs and the founding list.
+  - name: Questions and ideas
+    url: https://github.com/DustinDoan315/keelmark-cli/discussions
+    about: Ask a question, suggest a rule, or show what Keelmark found in your app.

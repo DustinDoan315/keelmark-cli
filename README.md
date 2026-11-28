@@ -94,5 +94,6 @@ Expo, React Native, Flutter and KMP (iOS + Android), Swift (iOS), Kotlin (Androi
 Keelmark's rules come from real rejections. If App Review or Google Play rejected you, [share it](../../issues/new?template=rejection.yml). Nothing needs to be private: the guideline number and what changed is enough.
 
 - [Report a bug](../../issues/new?template=bug.yml)
-- [Changelog](CHANGELOG.md)
+- Questions and ideas: [Discussions](../../discussions)
+- [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - Security issues: see [SECURITY.md](SECURITY.md)
