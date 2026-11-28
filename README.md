@@ -15,7 +15,7 @@ Keelmark is a release check for App Store and Google Play apps. It compares the 
 
 It runs on your machine. No account, no upload, no telemetry.
 
-> **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and checks purpose strings and Android permissions. Reading builds (.ipa, .aab) and store data is next. This repo is where releases, the changelog and issues live.
+> **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and the `.ipa`/`.aab` you're about to upload, and checks purpose strings and Android permissions. Reading store data is next. This repo is where releases, the changelog and issues live.
 
 ## Get started
 

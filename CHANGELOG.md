@@ -2,6 +2,16 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
+## 0.3.0
+
+- `keelmark check` now also reads your **build**: the newest `.ipa` and `.aab` in the project folder (root, `build/`, Gradle's `outputs/bundle/release`), or the files you pass with `--ipa` / `--aab`. `--no-builds` checks the project only.
+  - `.ipa`: the app's Info.plist and translated purpose strings (Xcode's binary format), plus Expo's runtime version and embedded update ID.
+  - `.aab`: the merged AndroidManifest, so permissions that libraries add at build time are checked too.
+  - A build with a different bundle ID or package than the project is skipped, never compared.
+- **AP-031** now runs on real builds: it flags a purpose string in the build that differs from your project, for example when an Expo config plugin overwrote your text.
+- **AN-012** runs on the `.aab`, so a library that adds `READ_MEDIA_VIDEO` or similar is caught.
+- The MCP server's `run_check` reads the newest builds in the project too.
+
 ## 0.2.0
 
 - `keelmark check` now checks the app in the current folder (or `--project <dir>`): Expo, React Native, Flutter, Swift and Kotlin.
