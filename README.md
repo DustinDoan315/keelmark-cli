@@ -54,7 +54,7 @@ The installer picks the right file, checks it against `SHA256SUMS` and installs 
 | Linux x64 / arm64 | `keelmark-linux-x64.tar.gz` / `keelmark-linux-arm64.tar.gz` |
 | Windows | `keelmark-windows-x64.zip` |
 
-On macOS, 0.1.0 isn't notarized yet, so a file downloaded in a browser is blocked ("Apple could not verify…"). After extracting, run `xattr -d com.apple.quarantine keelmark`, or use the install script above, which doesn't hit this. Notarized builds are coming in 0.1.1.
+macOS builds from 0.1.1 on are signed with a Developer ID and notarized by Apple, so they open normally after a browser download.
 </details>
 
 ## Use it with AI agents
