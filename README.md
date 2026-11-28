@@ -42,7 +42,20 @@ That is a real rejection pattern: the project says one thing, but the build that
 
 Exit codes: `0` ready, `1` a blocker is open, `2` the run itself failed. Use it to gate CI.
 
-The installer checks the download against `SHA256SUMS` and installs to `~/.keelmark/bin`.
+The installer picks the right file, checks it against `SHA256SUMS` and installs to `~/.keelmark/bin`.
+
+<details>
+<summary>Downloading by hand from Releases instead</summary>
+
+| Your machine | File |
+| --- | --- |
+| Mac with Apple silicon (M1–M4) | `keelmark-darwin-arm64.tar.gz` |
+| Intel Mac | `keelmark-darwin-x64.tar.gz` |
+| Linux x64 / arm64 | `keelmark-linux-x64.tar.gz` / `keelmark-linux-arm64.tar.gz` |
+| Windows | `keelmark-windows-x64.zip` |
+
+On macOS, 0.1.0 isn't notarized yet, so a file downloaded in a browser is blocked ("Apple could not verify…"). After extracting, run `xattr -d com.apple.quarantine keelmark`, or use the install script above, which doesn't hit this. Notarized builds are coming in 0.1.1.
+</details>
 
 ## Use it with AI agents
 
