@@ -24,10 +24,12 @@ It runs on your machine. No account, no upload, no telemetry.
 Three steps. No account, no config file, no keys:
 
 ```bash
-curl -fsSL https://keelmark.dev/install.sh | sh      # 1. install (Windows: irm https://keelmark.dev/install.ps1 | iex)
+curl -fsSL https://keelmark.dev/install.sh | sh      # 1. install (or: brew install dustindoan315/keelmark/keelmark)
 cd your-app                                          # 2. your Expo, React Native, Flutter, Swift or Kotlin app
 keelmark check                                       # 3. check it
 ```
+
+On Windows, install with `irm https://keelmark.dev/install.ps1 | iex` in PowerShell.
 
 No app at hand? `keelmark check --demo` runs on a built-in sample:
 

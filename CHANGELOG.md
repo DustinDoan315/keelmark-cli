@@ -2,6 +2,10 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
+## Unreleased
+
+- Install with Homebrew: `brew install dustindoan315/keelmark/keelmark` (macOS and Linux). The tap updates automatically with each release.
+
 ## 0.3.0
 
 - `keelmark check` now also reads your **build**: the newest `.ipa` and `.aab` in the project folder (root, `build/`, Gradle's `outputs/bundle/release`), or the files you pass with `--ipa` / `--aab`. `--no-builds` checks the project only.
