@@ -2,6 +2,18 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
+## Unreleased (0.2.0)
+
+- `keelmark check` now checks the app in the current folder (or `--project <dir>`): Expo, React Native, Flutter, Swift and Kotlin.
+  - Expo: asks the project's own Expo CLI for the final config, so purpose strings and permissions that config plugins add or overwrite are included. Without installed dependencies it reads `app.json` and says the result is partial.
+  - iOS: `Info.plist`, `INFOPLIST_KEY_*` build settings in the Xcode project, and translations in `*.lproj/InfoPlist.strings` or Expo `locales`.
+  - Android: `AndroidManifest.xml` (respecting `tools:node="remove"`) and Gradle.
+- `keelmark init` finds the app, shows what Keelmark can read and saves `.keelmark/app.yaml` (no secrets).
+- New rules: **AP-030** an empty purpose string (blocker); **AN-012** a permission that needs a Play Console declaration, such as `READ_MEDIA_IMAGES` (warning).
+- **AP-R03** now catches generic strings for calendars, reminders, Bluetooth, motion and more, including Expo plugin defaults like "Allow $(PRODUCT_NAME) to access your calendars".
+- Rules for a store your app doesn't ship to are left out of the report.
+- The MCP server's `run_check` takes a `projectDir`.
+
 ## 0.1.1
 
 - macOS binaries are now signed with a Developer ID and notarized by Apple, so a file downloaded in a browser opens without the "Apple could not verify…" warning.

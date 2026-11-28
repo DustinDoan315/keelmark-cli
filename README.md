@@ -15,7 +15,7 @@ Keelmark is a release check for App Store and Google Play apps. It compares the 
 
 It runs on your machine. No account, no upload, no telemetry.
 
-> **Status: pre-alpha.** The engine, the first rules, the CLI and a read-only MCP server work. Project, store and build readers are being built. This repo is where releases, the changelog and issues live.
+> **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and checks purpose strings and Android permissions. Reading builds (.ipa, .aab) and store data is next. This repo is where releases, the changelog and issues live.
 
 ## Try it in 30 seconds
 
@@ -35,7 +35,7 @@ BLOCKER [ios · submitted-build] Build 82 has a different NSPhotoLibraryUsageDes
   closes when: A new build reaches the store with the project text
 BLOCKER [ios · submitted-build] NSPhotoLibraryUsageDescription names the permission, not the purpose
   closes when: The purpose string says what the app does with the data
-Not ready · 2 blockers · 0 warnings · 2 rules run, 0 not run
+Not ready · 2 blockers · 0 warnings · 3 rules run, 0 not run
 ```
 
 That is a real rejection pattern: the project says one thing, but the build that shipped says another (Expo's default text). Keelmark catches it before App Review does.
