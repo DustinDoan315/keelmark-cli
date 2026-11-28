@@ -2,6 +2,11 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
+## 0.1.1
+
+- macOS binaries are now signed with a Developer ID and notarized by Apple, so a file downloaded in a browser opens without the "Apple could not verify…" warning.
+- The install script adds Keelmark to your PATH (zsh, bash or fish) and says where. Set `KEELMARK_NO_MODIFY_PATH=1` to skip that.
+
 ## 0.1.0 — preview
 
 The first public build. It shows how Keelmark works; it doesn't read your own project yet.
