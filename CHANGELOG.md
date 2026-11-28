@@ -2,7 +2,7 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
-## Unreleased (0.2.0)
+## 0.2.0
 
 - `keelmark check` now checks the app in the current folder (or `--project <dir>`): Expo, React Native, Flutter, Swift and Kotlin.
   - Expo: asks the project's own Expo CLI for the final config, so purpose strings and permissions that config plugins add or overwrite are included. Without installed dependencies it reads `app.json` and says the result is partial.
