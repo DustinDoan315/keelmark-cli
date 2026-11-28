@@ -42,7 +42,7 @@ That is a real rejection pattern: the project says one thing, but the build that
 
 Exit codes: `0` ready, `1` a blocker is open, `2` the run itself failed. Use it to gate CI.
 
-The installer checks the download against `SHA256SUMS` and installs to `~/.keelmark/bin`. Release binaries also carry GitHub build-provenance attestations.
+The installer checks the download against `SHA256SUMS` and installs to `~/.keelmark/bin`.
 
 ## Use it with AI agents
 
