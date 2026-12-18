@@ -87,6 +87,10 @@ program
         ...(opts.aab ? { aab: opts.aab } : {}),
         autoFind: opts.builds !== false,
       });
+      if (builds.errors.length > 0) {
+        fail(builds.errors.join('\n'));
+        return;
+      }
       for (const note of combinedNotes(read.notes, builds)) say(c.dim(`note: ${note}`));
       say('');
       snapshots = [...read.snapshots, ...builds.snapshots];

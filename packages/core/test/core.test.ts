@@ -4,6 +4,7 @@ import {
   purposeStringDrift,
   purposeStringStatesUse,
   runChecks,
+  sameAfterBuildSettings,
   storesFor,
 } from '../src/index.js';
 
@@ -115,5 +116,44 @@ describe('demo snapshots', () => {
     const { DEMO_SNAPSHOTS } = await import('../src/index.js');
     const file = new URL('../../../examples/glimpsed-1.4.snapshots.json', import.meta.url);
     expect(DEMO_SNAPSHOTS).toEqual(JSON.parse(await readFile(file, 'utf8')));
+  });
+});
+
+describe('AP-031 and build settings', () => {
+  const snap = (level: 'project' | 'submitted-build', purpose: string): Snapshot => ({
+    ...base,
+    store: 'ios',
+    level,
+    version: '1.0',
+    permissions: [{ key: 'NSCameraUsageDescription', locale: 'en', purpose }],
+  });
+
+  it('treats $(PRODUCT_NAME) filled in by Xcode as the same text', () => {
+    const result = runChecks(
+      [
+        snap('project', '$(PRODUCT_NAME) uses the camera to scan receipts.'),
+        snap('submitted-build', 'ReceiptApp uses the camera to scan receipts.'),
+      ],
+      [purposeStringDrift],
+    );
+    expect(result.findings).toEqual([]);
+  });
+
+  it('still flags text that changed around the build setting', () => {
+    const result = runChecks(
+      [
+        snap('project', '$(PRODUCT_NAME) uses the camera to scan receipts.'),
+        snap('submitted-build', 'ReceiptApp needs camera access.'),
+      ],
+      [purposeStringDrift],
+    );
+    expect(result.findings.map((f) => f.ruleId)).toEqual(['AP-031']);
+  });
+
+  it('matches only what a build setting could produce', () => {
+    expect(sameAfterBuildSettings('Scan with ${APP_NAME}.', 'Scan with Receipts.')).toBe(true);
+    expect(sameAfterBuildSettings('Costs $(PRICE) (approx.)', 'Costs 5 (approx)')).toBe(false);
+    expect(sameAfterBuildSettings('Plain text', 'Plain text')).toBe(true);
+    expect(sameAfterBuildSettings('Plain text', undefined)).toBe(false);
   });
 });
