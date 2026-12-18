@@ -14,6 +14,8 @@ A local CLI and MCP server that catches App Store and Google Play rejection risk
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/DustinDoan315/keelmark-cli?label=release&color=0a7cff" alt="Latest release"></a>
   <a href="../../releases"><img src="https://img.shields.io/github/downloads/DustinDoan315/keelmark-cli/total?label=downloads" alt="Downloads"></a>
   <a href="../../stargazers"><img src="https://img.shields.io/github/stars/DustinDoan315/keelmark-cli?style=flat&label=stars" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT licence"></a>
+  <a href="../../actions/workflows/ci.yml"><img src="https://github.com/DustinDoan315/keelmark-cli/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="../../discussions"><img src="https://img.shields.io/github/discussions/DustinDoan315/keelmark-cli?label=discussions" alt="Discussions"></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/DustinDoan315/keelmark-cli?label=last%20commit" alt="Last commit"></a>
 </p>
@@ -43,7 +45,7 @@ It runs on your machine. No account, no upload, no telemetry.
 
 It catches things like an Expo config plugin overwriting your `NSPhotoLibraryUsageDescription`, a generic purpose string ("Allow $(PRODUCT_NAME) to access your camera") that gets you a Guideline 5.1.1 rejection, or a library that quietly adds `READ_MEDIA_IMAGES` and needs a Play Console declaration.
 
-> **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and the `.ipa`/`.aab` you're about to upload, and checks purpose strings and Android permissions. Reading store data is next. This repo is where releases, the changelog and issues live.
+> **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and the `.ipa`/`.aab` you're about to upload, and checks purpose strings and Android permissions. Reading store data is next. The free CLI and MCP server are open source (MIT) in this repo, along with releases, the changelog and issues.
 
 ## Get started
 
@@ -151,6 +153,20 @@ Rated by independent MCP directories:
 
 It reads your project (Expo's final config after config plugins, React Native, Flutter, KMP, Swift, Kotlin) and the `.ipa` / `.aab` you're about to upload, including every translated purpose string. Next up: privacy manifests (ITMS-91053), Android target API level and store listing checks. See the [roadmap](ROADMAP.md).
 
+## Build from source
+
+You need Node 22.13+ and pnpm 9. The Swift helper (macOS only) needs Xcode 16.
+
+```sh
+git clone https://github.com/DustinDoan315/keelmark-cli
+cd keelmark-cli
+pnpm install
+pnpm check   # lint, build and test
+node packages/cli/dist/index.js check --project path/to/your/app
+```
+
+The code lives in `packages/`: `core` (the rules and project readers), `cli`, `mcp` (the MCP server) and `licence`. Pull requests are welcome; see [CONTRIBUTING](CONTRIBUTING.md).
+
 ## FAQ
 
 **How is this different from fastlane `precheck`?**
@@ -163,7 +179,7 @@ No. It reads your project folder and, if you add them, read-only App Store Conne
 No. It reports what it can prove. A check that can't run because a source is missing is listed as "not run", never counted as passed.
 
 **Is it free?**
-The CLI and the MCP server are free. Pro adds release history, the evidence ledger, regression memory and the Mac app; see [pricing](https://keelmark.dev/#pricing). Source: the free CLI's source will be published here under the MIT licence; for now this repo carries releases and issues.
+The CLI and the MCP server are free. Pro adds release history, the evidence ledger, regression memory and the Mac app; see [pricing](https://keelmark.dev/#pricing). The CLI and MCP server source is in this repo under the MIT licence.
 
 **Which stacks?**
 Expo, React Native, Flutter and KMP (iOS + Android), Swift (iOS), Kotlin (Android).

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Glimpsed",
+    "slug": "glimpsed",
+    "version": "1.4.0",
+    "ios": {
+      "bundleIdentifier": "com.example.glimpsed",
+      "buildNumber": "82",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Glimpsed reads your screenshots so you can search their text.",
+        "NSCameraUsageDescription": ""
+      }
+    },
+    "android": {
+      "package": "com.example.glimpsed",
+      "versionCode": 41,
+      "permissions": ["READ_MEDIA_IMAGES", "CAMERA", "RECORD_AUDIO"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "locales": { "ja": "./locales/ja.json" }
+  }
+}

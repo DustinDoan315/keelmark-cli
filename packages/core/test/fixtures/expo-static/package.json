@@ -1,0 +1,9 @@
+{
+  "name": "glimpsed",
+  "dependencies": {
+    "expo": "~52.0.0",
+    "react-native": "0.76.0",
+    "@sentry/react-native": "^6.0.0",
+    "expo-media-library": "~17.0.0"
+  }
+}

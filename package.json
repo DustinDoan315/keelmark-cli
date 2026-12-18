@@ -1,0 +1,26 @@
+{
+  "name": "keelmark",
+  "private": true,
+  "description": "Keelmark: a release check for App Store and Google Play apps that remembers every past release.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "pnpm lint && pnpm build && pnpm test",
+    "binary": "pnpm build && bun build packages/cli/src/index.ts --compile --minify --outfile dist/keelmark"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

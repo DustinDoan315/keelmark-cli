@@ -2,6 +2,10 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
+## Unreleased
+
+- The source of the free CLI and MCP server is now in this repo under the MIT licence. Pull requests are welcome.
+
 ## 0.3.1
 
 - **Claude Desktop:** a one-click MCP Bundle, `keelmark.mcpb` (macOS, Apple silicon and Intel). Download it from the release and double-click. It's also listed in the official MCP Registry as `io.github.DustinDoan315/keelmark`.
