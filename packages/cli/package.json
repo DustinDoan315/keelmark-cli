@@ -1,0 +1,23 @@
+{
+  "name": "@keelmark/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Know what changed before App Review does. Release checks for App Store and Google Play apps.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "keelmark": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@keelmark/core": "workspace:*",
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "@keelmark/mcp": "workspace:*",
+    "@keelmark/licence": "workspace:*"
+  }
+}

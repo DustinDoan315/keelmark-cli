@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.DS_Store
+
+# Swift helper build output
+helper/.build/
+helper/.swiftpm/
+
+# Secrets never belong in the repo (keys live in Keychain or CI env vars)
+*.p8
+*.p12
+*service-account*.json
+.env
+.env.*
+
+# Astro
+apps/web/.astro/
+!.env.example
+scripts/record/out/

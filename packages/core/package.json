@@ -1,0 +1,30 @@
+{
+  "name": "@keelmark/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Keelmark check engine: snapshots, rules and findings. Shared by the CLI, the MCP server and the Mac app.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "bplist-parser": "^0.3.2",
+    "fflate": "^0.8.2",
+    "plist": "^3.1.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/plist": "^3.0.5"
+  }
+}

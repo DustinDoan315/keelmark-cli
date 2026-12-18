@@ -31,7 +31,7 @@ Use [Discussions](../../discussions) for questions, ideas and showing what Keelm
 
 ## Code
 
-This repo carries releases, the changelog and issues for now. The free CLI's source will be published here under the MIT licence. Until then, pull requests can't be merged here, but issues and rejection reports shape what gets built. See the [roadmap](ROADMAP.md).
+The free CLI and MCP server are open source under the MIT licence, and pull requests are welcome. Run `pnpm install` and then `pnpm check` (lint, build and test) before you open one. For a new rule, open a "Suggest a rule" issue first so we can agree on what it should catch. Small fixes can go straight to a pull request.
 
 ## Code of conduct
 

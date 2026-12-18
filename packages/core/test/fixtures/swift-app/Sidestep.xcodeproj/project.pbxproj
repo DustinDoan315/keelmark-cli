@@ -1,0 +1,19 @@
+// !$*UTF8*$!
+{
+	objects = {
+		A1 /* Debug */ = {
+			buildSettings = {
+				INFOPLIST_KEY_NSCameraUsageDescription = "Sidestep scans receipts so you can split a bill.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
+				MARKETING_VERSION = 2.1;
+				CURRENT_PROJECT_VERSION = 7;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.sidestep;
+			};
+		};
+		A2 /* Tests */ = {
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.sidestepTests;
+			};
+		};
+	};
+}

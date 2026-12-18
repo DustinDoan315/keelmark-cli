@@ -24,7 +24,6 @@ What Keelmark does today, and what's next. Order can change when a real rejectio
 ## Later
 
 - **Store data with your own read-only keys.** App Store Connect and Google Play: privacy labels, prices and the last approved build.
-- **Source on GitHub.** The free CLI's source will be published in this repo under the MIT licence.
 
 ## Pro
 
