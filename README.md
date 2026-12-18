@@ -11,10 +11,26 @@
 A local CLI and MCP server that catches App Store and Google Play rejection risks before you submit.</p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/DustinDoan315/keelmark-cli?label=release" alt="Latest release"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/DustinDoan315/keelmark-cli?label=release&color=0a7cff" alt="Latest release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/DustinDoan315/keelmark-cli/total?label=downloads" alt="Downloads"></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/DustinDoan315/keelmark-cli?style=flat&label=stars" alt="GitHub stars"></a>
+  <a href="../../discussions"><img src="https://img.shields.io/github/discussions/DustinDoan315/keelmark-cli?label=discussions" alt="Discussions"></a>
+  <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/DustinDoan315/keelmark-cli?label=last%20commit" alt="Last commit"></a>
+</p>
+
+<p align="center">
   <a href="https://registry.modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP_Registry-io.github.DustinDoan315%2Fkeelmark-blue" alt="Listed in the MCP Registry"></a>
+  <a href="#get-started"><img src="https://img.shields.io/badge/brew-dustindoan315%2Fkeelmark-FBB040?logo=homebrew&logoColor=white" alt="Homebrew tap"></a>
+  <a href="#use-it-with-ai-agents"><img src="https://img.shields.io/badge/Claude_Desktop-.mcpb-D97757" alt="Claude Desktop bundle"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey" alt="macOS, Linux, Windows">
-  <img src="https://img.shields.io/badge/works%20with-Expo%20%7C%20React%20Native%20%7C%20Flutter%20%7C%20Swift%20%7C%20Kotlin-informational" alt="Expo, React Native, Flutter, Swift, Kotlin">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white" alt="Expo">
+  <img src="https://img.shields.io/badge/React_Native-20232A?logo=react&logoColor=61DAFB" alt="React Native">
+  <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white" alt="Swift">
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
 </p>
 
 <p align="center"><a href="https://keelmark.dev">keelmark.dev</a> · <a href="#get-started">Get started</a> · <a href="#use-it-in-ci">CI</a> · <a href="#use-it-with-ai-agents">MCP server</a> · <a href="#what-it-checks-today">Rules</a></p>
@@ -118,6 +134,12 @@ Then ask your agent something like *"Run keelmark on this app and fix any blocke
 
 **Claude Desktop (macOS):** download [`keelmark.mcpb`](../../releases/latest/download/keelmark.mcpb) and double-click it. Nothing else to install. Keelmark is also listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.DustinDoan315/keelmark`.
 
+Rated by independent MCP directories:
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/dustindoan315-keelmark-cli-ydcsau?v=3d02b7bbd8e27f469025f971bee27d43)](https://m8ven.ai/mcp/dustindoan315-keelmark-cli-ydcsau?s=readme)
+
+[![Keelmark MCP server](https://mcprush.com/badge/keelmark-mcp/card.svg)](https://mcprush.com/to/keelmark-mcp?ref=badge)
+
 ## What it checks today
 
 | Rule | Store | What it flags | Severity |
@@ -156,5 +178,3 @@ Keelmark's rules come from real rejections. If App Review or Google Play rejecte
 - Security issues: see [SECURITY.md](SECURITY.md)
 
 If Keelmark saved you a rejection, a ⭐ on this repo helps other app developers find it.
-
-<sub>Also listed on <a href="https://mcprush.com/to/keelmark-mcp?ref=badge">mcprush</a> and <a href="https://m8ven.ai/mcp/dustindoan315-keelmark-cli-ydcsau?s=readme">M8ven</a>.</sub>
