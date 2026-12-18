@@ -21,6 +21,10 @@ Both are bugs. [Open a bug report](../../issues/new?template=bug.yml) with:
 
 If `install.sh`, `install.ps1` or Homebrew didn't work on the first try, please report it, even if you found a workaround. Getting started without help is the most important thing to get right.
 
+## Suggest a rule
+
+Know a check Keelmark should run? [Suggest a rule](../../issues/new?template=rule-idea.yml). Say what it should catch and where the proof lives (project, build or store listing).
+
 ## Questions and ideas
 
 Use [Discussions](../../discussions) for questions, ideas and showing what Keelmark found in your app. Issues are for bugs and rejection reports.
@@ -28,6 +32,10 @@ Use [Discussions](../../discussions) for questions, ideas and showing what Keelm
 ## Code
 
 This repo carries releases, the changelog and issues for now. The free CLI's source will be published here under the MIT licence. Until then, pull requests can't be merged here, but issues and rejection reports shape what gets built. See the [roadmap](ROADMAP.md).
+
+## Code of conduct
+
+Be kind; see the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 

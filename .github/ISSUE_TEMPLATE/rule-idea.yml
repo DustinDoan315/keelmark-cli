@@ -1,0 +1,28 @@
+name: Suggest a rule
+description: A check you wish Keelmark ran before you submit.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options: [App Store, Google Play, Both]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should Keelmark catch?
+      description: For example "a privacy manifest that's missing a required reason API" or "a price change since the last approved release".
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where would the proof come from?
+      description: The project (Info.plist, app.json, AndroidManifest.xml), the build (.ipa/.aab), or the store listing.
+  - type: input
+    id: guideline
+    attributes:
+      label: Related guideline or policy, if you know it
+      placeholder: 5.1.1, ITMS-91053, Play target API level
