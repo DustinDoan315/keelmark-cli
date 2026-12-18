@@ -50,6 +50,11 @@ export interface BuildsRead {
   notes: string[];
   /** Files actually used. */
   used: string[];
+  /**
+   * Builds the caller asked for by name (--ipa/--aab) that couldn't be read. The run should
+   * fail on these instead of checking without the build it was told to check.
+   */
+  errors: string[];
 }
 
 export interface ReadBuildsOptions {
@@ -63,7 +68,8 @@ export interface ReadBuildsOptions {
 /**
  * Read build files into "submitted-build" snapshots (the build you upload). A build whose
  * bundle ID or package doesn't match the project is skipped, so a stray file from another app
- * is never compared. Never throws: problems become notes.
+ * is never compared. Never throws: problems become notes, and a build passed by name that
+ * can't be read also goes in `errors`.
  */
 export async function readBuilds(
   dir: string,
@@ -82,16 +88,16 @@ export async function readBuilds(
     }
   }
 
-  const out: BuildsRead = { snapshots: [], notes: [], used: [] };
+  const out: BuildsRead = { snapshots: [], notes: [], used: [], errors: [] };
   for (const t of targets) {
     const shown = t.explicit ? t.path : relative(root, t.path) || basename(t.path);
     let read: BuildRead;
     try {
       read = t.kind === 'ipa' ? await readIpa(t.path) : await readAab(t.path);
     } catch (error) {
-      out.notes.push(
-        `Couldn't read ${shown}: ${error instanceof Error ? error.message : String(error)}`,
-      );
+      const message = `Couldn't read ${shown}: ${error instanceof Error ? error.message : String(error)}`;
+      out.notes.push(message);
+      if (t.explicit) out.errors.push(message);
       continue;
     }
     const store = t.kind === 'ipa' ? 'ios' : 'android';

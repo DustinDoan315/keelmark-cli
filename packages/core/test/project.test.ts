@@ -326,5 +326,15 @@ describe('build readers', () => {
     );
     expect(broken.snapshots).toEqual([]);
     expect(broken.notes[0]).toMatch(/Couldn't read/);
+    // A build passed by name that can't be read is an error, so the run can't pass without it.
+    expect(broken.errors).toHaveLength(1);
+    expect(broken.errors[0]).toMatch(/Couldn't read/);
+
+    const missing = await readBuilds(
+      fixture('expo-static'),
+      { name: 'x', stack: 'expo' },
+      { autoFind: false, ipa: fixture('expo-static/does-not-exist.ipa') },
+    );
+    expect(missing.errors).toHaveLength(1);
   });
 });

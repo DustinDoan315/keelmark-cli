@@ -20,7 +20,7 @@ export const purposeStringDrift: Rule = {
         const expected = project.permissions.find(
           (p) => p.key === perm.key && p.locale === perm.locale,
         );
-        if (!expected?.purpose || expected.purpose === perm.purpose) continue;
+        if (!expected?.purpose || sameAfterBuildSettings(expected.purpose, perm.purpose)) continue;
         findings.push({
           id: `AP-031:${build.store}:${perm.key}:${perm.locale}`,
           ruleId: 'AP-031',
@@ -37,6 +37,23 @@ export const purposeStringDrift: Rule = {
     return findings;
   },
 };
+
+const BUILD_SETTING = /\$\([^)]*\)|\$\{[^}]*\}/;
+
+/**
+ * True when the build's text is the project's text with Xcode build settings like
+ * $(PRODUCT_NAME) filled in. The project keeps the placeholder; the built Info.plist doesn't.
+ */
+export function sameAfterBuildSettings(project: string, built: string | undefined): boolean {
+  if (built === undefined) return false;
+  if (project === built) return true;
+  if (!BUILD_SETTING.test(project)) return false;
+  const pattern = project
+    .split(BUILD_SETTING)
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('.+?');
+  return new RegExp(`^${pattern}$`, 's').test(built);
+}
 
 /** Words that name a permission without saying what it is for. */
 const RESOURCE =
