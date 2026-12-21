@@ -6,6 +6,14 @@ Release notes for the `keelmark` CLI. Newest first.
 
 - The source of the free CLI and MCP server is now in this repo under the MIT licence. Pull requests are welcome.
 
+## 0.4.0
+
+- **Much smaller downloads.** Keelmark is now a single native executable, with no Node or Bun runtime inside. Each platform download is 1.1–1.4 MiB instead of 39–52 MiB, and the Claude Desktop bundle (`keelmark.mcpb`) is 2.5 MiB instead of 81 MiB. Commands, exit codes, `--json` output and the MCP `run_check` tool work as before.
+- **Builds you name are checked strictly.** A file passed with `--ipa` or `--aab` that can't be read, or that belongs to another app, now stops the run with exit code `2`. Before, it became a note and the project-only checks could still report "Ready". Builds Keelmark finds on its own are still skipped when they belong to another app.
+- **AP-031** no longer flags a purpose string whose only difference is an Xcode build setting, like `$(PRODUCT_NAME)`, that the build filled in. Any other change to the text is still flagged.
+- **Expo:** when the project has a committed native `ios/` or `android/` folder, its bundle ID or package takes precedence over the Expo config.
+- **Android:** `AndroidManifest.xml` is now read as XML, so namespaces, entities, single-quoted attributes and `tools:node="remove"` are handled correctly. A manifest that isn't valid XML stops the run with exit code `2` and says which file.
+
 ## 0.3.1
 
 - **Claude Desktop:** a one-click MCP Bundle, `keelmark.mcpb` (macOS, Apple silicon and Intel). Download it from the release and double-click. It's also listed in the official MCP Registry as `io.github.DustinDoan315/keelmark`.
