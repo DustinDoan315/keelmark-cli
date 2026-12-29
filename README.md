@@ -39,13 +39,13 @@ A local CLI and MCP server that catches App Store and Google Play rejection risk
 
 <p align="center"><img src="docs/keelmark-check.gif" width="820" alt="keelmark check on an Expo app: build 82 has a different photo purpose string than the project, plus two Play declaration warnings"></p>
 
-Keelmark is a release check for iOS App Store and Google Play apps. It compares the build you're about to submit with your last approved one (permission strings, prices, screenshots, privacy labels) and checks every promise in your listing against proof from the build.
+Keelmark is a release check for iOS App Store and Google Play apps. It compares your project with the build you're about to submit and finds missing or changed permission text, undeclared privacy reasons, an old Android target API level and permissions that need a Play Console declaration. Every finding says why it matters and how to fix it.
 
 It runs on your machine. No account, no upload, no telemetry.
 
 It catches things like an Expo config plugin overwriting your `NSPhotoLibraryUsageDescription`, a generic purpose string ("Allow $(PRODUCT_NAME) to access your camera") that gets you a Guideline 5.1.1 rejection, or a library that quietly adds `READ_MEDIA_IMAGES` and needs a Play Console declaration.
 
-> **Status: pre-alpha.** `keelmark check` reads your project folder (Expo, React Native, Flutter, Swift, Kotlin) and the `.ipa`/`.aab` you're about to upload, and checks purpose strings and Android permissions. Reading store data is next. The free CLI and MCP server are open source (MIT) in this repo, along with releases, the changelog and issues.
+> **Status: early.** Reading store data (prices, privacy labels, the last approved version) is planned, not built. The free CLI and MCP server are open source (MIT) in this repo.
 
 ## Get started
 
@@ -64,16 +64,35 @@ No app at hand? `keelmark check --demo` runs on a built-in sample:
 ```
 Demo: a sample app, Glimpsed 1.4, with a planted problem.
 
-BLOCKER [ios · submitted-build] Build 82 has a different NSPhotoLibraryUsageDescription than your project
-  closes when: A new build reaches the store with the project text
-BLOCKER [ios · submitted-build] NSPhotoLibraryUsageDescription names the permission, not the purpose
-  closes when: The purpose string says what the app does with the data
-Not ready · 2 blockers · 0 warnings · 3 rules run, 0 not run
+iOS · 2 blockers · 0 warnings
+
+  ✗ BLOCKER  Build 82 has a different NSPhotoLibraryUsageDescription than your project   AP-031
+    project  "Glimpsed reads your screenshots so you can search their text."
+    build    "Allow $(PRODUCT_NAME) to access your photos"
+    why      Users and App Review see the text in the build, not the text in your project. A config plugin or an old build often replaces it.
+    fix      Make a new build, and check that a config plugin doesn't replace the text
+
+  ✗ BLOCKER  NSPhotoLibraryUsageDescription names the permission, not the purpose   AP-R03
+    build    "Allow $(PRODUCT_NAME) to access your photos"
+    why      App Review rejects purpose strings that don't explain the use (Guideline 5.1.1).
+    fix      Say what the app does with the data, with an example
+
+Not ready · 2 blockers · 0 warnings · 5 rules run, 0 not run
+Next: fix the blockers, then run keelmark check again
 ```
 
 That is a real rejection pattern: the project says one thing, but the build that shipped says another (Expo's default text). Keelmark catches it before App Review does.
 
-Exit codes: `0` ready, `1` a blocker is open, `2` the run itself failed. Use it to gate CI.
+**Ready, or only partly checked?** Keelmark says "Ready" only when it read your project and a build for every store you ship to. Otherwise it says "partial check" and lists what was missing.
+
+Exit codes: `0` no blocker, `1` a blocker is open, `2` the run itself failed. Use it to gate CI. A partial check also exits `0`; to be stricter, read `verdict` from `--json` (`ready`, `partial`, `blocked` or `nothing-checked`).
+
+Two more commands:
+
+```bash
+keelmark explain AP-032        # what a rule means, with a good and a bad example
+keelmark diff old.ipa new.ipa  # what changed between two builds (.ipa or .aab)
+```
 
 The installer picks the right file, checks it against `SHA256SUMS` and installs to `~/.keelmark/bin`.
 
@@ -111,7 +130,7 @@ jobs:
         run: keelmark check --ci
 ```
 
-Add `--json` to get machine-readable findings, or `--ipa` / `--aab` to check a specific build. Pin a version with `KEELMARK_VERSION=0.3.1`.
+Add `--json` to get machine-readable findings, or `--ipa` / `--aab` to check a specific build. Pin a version with `KEELMARK_VERSION=0.5.0`.
 
 ## Use it with AI agents
 
@@ -146,40 +165,42 @@ Rated by independent MCP directories:
 
 | Rule | Store | What it flags | Severity |
 | --- | --- | --- | --- |
+| **AP-032** | App Store | Code asks for the camera, location, photos or another permission, but the purpose string is missing | Blocker (a warning when only a library needs it, or when the repo has several apps and a build is checked; the result is then "partial check") |
 | **AP-031** | App Store | A purpose string in the build differs from your project (e.g. an Expo config plugin overwrote it) | Blocker |
-| **AP-R03** | App Store | A generic purpose string that names the permission, not the purpose (Guideline 5.1.1) | Blocker |
+| **AP-R03** | App Store | A generic or unfinished purpose string (Guideline 5.1.1) | Blocker |
 | **AP-030** | App Store | An empty purpose string | Blocker |
+| **AP-040** | App Store | Your code uses a required-reason API, such as `UserDefaults`, that your privacy manifest doesn't declare | Warning |
+| **AN-013** | Google Play | A target API level below what Google Play accepts (36 for phones) | Blocker (a warning for watch, TV, car and XR apps) |
 | **AN-012** | Google Play | A permission that needs a Play Console declaration, such as `READ_MEDIA_IMAGES` | Warning |
 
-It reads your project (Expo's final config after config plugins, React Native, Flutter, KMP, Swift, Kotlin) and the `.ipa` / `.aab` you're about to upload, including every translated purpose string. Next up: privacy manifests (ITMS-91053), Android target API level and store listing checks. See the [roadmap](ROADMAP.md).
+It reads your project (Expo's final config after config plugins, React Native, Flutter, KMP, Swift, Kotlin) and the `.ipa` / `.aab` you're about to upload, including every translated purpose string. It looks for permission and privacy API use in your own Swift and Objective-C code, not inside third-party SDKs. See the [roadmap](ROADMAP.md) for what's next.
 
 ## Build from source
 
-You need Node 22.13+ and pnpm 9. The Swift helper (macOS only) needs Xcode 16.
+You need Rust 1.88 or later.
 
 ```sh
 git clone https://github.com/DustinDoan315/keelmark-cli
 cd keelmark-cli
-pnpm install
-pnpm check   # lint, build and test
-node packages/cli/dist/index.js check --project path/to/your/app
+cargo build --release --locked --manifest-path native/Cargo.toml
+native/target/release/keelmark check --project path/to/your/app
 ```
 
-The code lives in `packages/`: `core` (the rules and project readers), `cli`, `mcp` (the MCP server) and `licence`. Pull requests are welcome; see [CONTRIBUTING](CONTRIBUTING.md).
+The code lives in `native/src`: `engine.rs` (the checks), `rules.rs` (what each rule means), `scan.rs` (API use in source), `project.rs` and `builds.rs` (the readers), `mcp.rs` (the MCP server). `packages/core` is the older TypeScript engine; the Rust tests use its fixtures. Pull requests are welcome; see [CONTRIBUTING](CONTRIBUTING.md).
 
 ## FAQ
 
 **How is this different from fastlane `precheck`?**
-`precheck` lints the metadata you're about to submit against a fixed list. Keelmark remembers: it compares the build you're shipping with the last one Apple or Google approved, and with what the store listing currently says. Most surprises come from something that changed, not from a bad string in isolation.
+`precheck` lints the store metadata you're about to submit. Keelmark reads your project and your build: it finds text that changed between them, permissions your code uses without a purpose string, and Android rules that `precheck` doesn't cover.
 
 **Does it upload my code or keys?**
-No. It reads your project folder and, if you add them, read-only App Store Connect and Google Play keys, and talks only to Apple, Google and Expo with your own credentials. No account, no server, no telemetry. See the [privacy page](https://keelmark.dev/privacy).
+No. It reads your project folder and builds on your machine. In an Expo project it asks your own Expo CLI for the final config, in offline mode. No account, no server, no telemetry. See the [privacy page](https://keelmark.dev/privacy).
 
 **Can it guarantee approval?**
-No. It reports what it can prove. A check that can't run because a source is missing is listed as "not run", never counted as passed.
+No. It reports what it can prove. A check that can't run because a source is missing is listed as "not checked", never counted as passed.
 
 **Is it free?**
-The CLI and the MCP server are free. Pro adds release history, the evidence ledger, regression memory and the Mac app; see [pricing](https://keelmark.dev/#pricing). The CLI and MCP server source is in this repo under the MIT licence.
+The CLI and the MCP server are free. Pro, which is planned, adds release history, the evidence ledger, regression memory and a Mac app; see [pricing](https://keelmark.dev/#pricing). The CLI and MCP server source is in this repo under the MIT licence.
 
 **Which stacks?**
 Expo, React Native, Flutter and KMP (iOS + Android), Swift (iOS), Kotlin (Android).

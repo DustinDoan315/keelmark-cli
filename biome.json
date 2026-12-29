@@ -3,6 +3,7 @@
   "files": {
     "ignore": [
       "**/dist",
+      "native/target",
       "**/node_modules",
       "helper/.build",
       "docs/design/assets",

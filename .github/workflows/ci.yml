@@ -26,3 +26,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build the Swift helper
         run: swift build --package-path helper
+
+  native:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked

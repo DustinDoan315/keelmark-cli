@@ -19,3 +19,4 @@ helper/.swiftpm/
 apps/web/.astro/
 !.env.example
 scripts/record/out/
+/native/target/

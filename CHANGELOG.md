@@ -2,9 +2,19 @@
 
 Release notes for the `keelmark` CLI. Newest first.
 
-## Unreleased
+## 0.5.0
 
-- The source of the free CLI and MCP server is now in this repo under the MIT licence. Pull requests are welcome.
+- **No more false "Ready".** Before, Keelmark could say "Ready" about an app it had only partly read. Now it says "partial check" and lists what was missing. "Ready" needs your project and a build for every store. Exit codes are unchanged; `--json` has a new `verdict` field.
+- **AP-032 (new):** your code asks for the camera, microphone, location, photos, contacts, speech or tracking, but the purpose string is missing. Shows the file and line.
+- **AN-013 (new):** the app targets an Android API level below what Google Play accepts (36 for phones).
+- **AP-040 (new, warning):** your code uses a required-reason API that your privacy manifest doesn't declare.
+- **A clearer report:** grouped by store, with colour, rule IDs, both texts side by side, the reason, the fix, and a snippet to paste into `Info.plist` or `app.json`. `--ci`, `NO_COLOR` and piped output have no colour.
+- **`keelmark explain <rule>`** says what a rule means, with a good and a bad example and the official page.
+- **`keelmark diff <old> <new>`** shows what changed between two `.ipa` or two `.aab` files.
+- **Fixed:** `Info.plist` files with other names, such as `MyApp-Info.plist`, were ignored. Their names now come from the Xcode project.
+- **Fixed:** AP-031 no longer flags a build that matches another target's or flavour's text.
+- **AP-R03** also flags purpose strings still marked `TODO`.
+- **Source:** this repo now holds the Rust source that the releases are built from. 0.4.0 shipped as Rust while the repo still had the older TypeScript version.
 
 ## 0.4.0
 

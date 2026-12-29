@@ -2,23 +2,20 @@
 
 What Keelmark does today, and what's next. Order can change when a real rejection shows something more urgent. [Share yours](../../issues/new?template=rejection.yml) and it may move up the list.
 
-## Today (0.3)
+## Today (0.5)
 
 - Reads your project: Expo (the final config, after config plugins), React Native, Flutter, KMP, Swift and Kotlin.
 - Reads the build you're about to upload: `.ipa` and `.aab`.
-- Rules:
-  - **AP-031** flags a purpose string in the build that differs from your project.
-  - **AP-R03** flags a generic purpose string that names the permission instead of the purpose.
-  - **AP-030** flags an empty purpose string.
-  - **AN-012** flags an Android permission that needs a Play Console declaration.
+- Seven rules: missing, changed, generic and empty purpose strings, undeclared privacy reasons, the Android target API level, and permissions that need a Play Console declaration. See the [README](README.md#what-it-checks-today).
+- `keelmark diff` between two builds, and `keelmark explain` for every rule.
 - `--json` output, exit codes for CI, a read-only MCP server, and a Claude Desktop bundle.
 
 ## Next
 
+- **CI.** A GitHub Action, with Markdown and SARIF output, so findings show up on pull requests.
+- **A report you can share.** One local HTML file.
 - **Store listing reader.** Read your live App Store listing (no keys needed), so Keelmark can compare the build with what the store shows.
-- **More rules from real rejections.** First up: privacy manifests (ITMS-91053), Android target API level, and Play photo and video permissions.
-- **`keelmark doctor`.** Shows which sources were found, which are missing and why.
-- **CI.** SARIF output and a GitHub Action, so findings show up on pull requests.
+- **More rules from real rejections.**
 - **Guides.** One page per common rejection, each ending with the rule that catches it.
 
 ## Later

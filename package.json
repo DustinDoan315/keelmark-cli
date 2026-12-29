@@ -15,7 +15,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "check": "pnpm lint && pnpm build && pnpm test",
-    "binary": "pnpm build && bun build packages/cli/src/index.ts --compile --minify --outfile dist/keelmark"
+    "binary": "cargo build --release --locked --manifest-path native/Cargo.toml && node -e \"const fs=require('node:fs'),name=process.platform==='win32'?'keelmark.exe':'keelmark';fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('native/target/release/'+name,'dist/'+name)\""
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
